@@ -1,16 +1,17 @@
 # Rudi Makes Site
 
 rudimakes.com, from 2026-12: Rudi's maker site. One thing to click: Tiny Matters
-zine club. Paper, ink and one muted cover colour. No Filament, TBX or Hyperworld.
+zine club. A white page with the hand-painted lettering and covers sitting straight on it. No Filament, TBX or Hyperworld.
 
 **Pages (hand-written, not generated):**
 - `index.html` – the homepage: one line about Rudi, the club, the video links
 - `tinymatters/index.html` – the club page. This is the link to share (`/zine/` and `/club/` redirect here)
 - `404.html` – not here
-- `site.css` – the whole look. `--cover` is the colour of the current issue's card stock; change it each month
+- `site.css` – the whole look
 
 **Each month:**
-- The poster: save the scan as `images/tinymatters/poster.jpg`. Until it exists, the typed title shows.
+- The cover: save it as `images/tinymatters/issue-NNN-cover.jpg` and point both pages at it, with a new caption.
+  `images/tinymatters/lettering.png` is the painted wordmark, cut out on a transparent background.
 - The Stripe link: in `tinymatters/index.html`, replace `STRIPE_LINK_HERE`. Until then the button hides
   and "sign-ups open soon" shows.
 - The deadline line ("Join by January 23 for the February issue") works itself out from the date.
