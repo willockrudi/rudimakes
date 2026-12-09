@@ -101,6 +101,12 @@ ul.plain li:last-child { border-bottom: 1px solid var(--rule); }
 .join.closed .button { display: none; }
 .join.closed .soon { display: block; }
 
+/* bench photos, two up */
+
+.bench { margin: 1rem 0 0; }
+.bench .two { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.bench img { width: 100%; height: 100%; object-fit: cover; }
+
 /* homepage */
 
 .club { display: block; text-decoration: none; margin-top: 2.5rem; }
