@@ -1,0 +1,126 @@
+/* rudimakes, from 2026-12: paper, ink, one muted cover colour.
+   --cover is the colour of the current issue's card stock. change it each month. */
+
+:root {
+  --paper: #f3ede1;
+  --paper-2: #ebe3d4;
+  --ink: #24201b;
+  --ink-2: #5e564b;
+  --cover: #a3ad92;      /* february: sage */
+  --rule: #24201b33;
+  --serif: "Newsreader", Georgia, serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--paper); color: var(--ink); }
+
+body {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+
+img { display: block; max-width: 100%; height: auto; }
+
+.mono {
+  font-family: var(--mono);
+  font-size: .78rem;
+  letter-spacing: .04em;
+  text-transform: lowercase;
+}
+
+.wrap { max-width: 40rem; margin: 0 auto; padding: 0 1.25rem; }
+
+/* header and footer */
+
+.top {
+  display: flex; justify-content: space-between; align-items: baseline;
+  max-width: 40rem; margin: 0 auto; padding: 1.5rem 1.25rem 0;
+}
+.top .name { font-size: 1.25rem; text-decoration: none; }
+.top nav a { margin-left: 1rem; }
+
+.foot {
+  max-width: 40rem; margin: 5rem auto 0; padding: 1.5rem 1.25rem 3rem;
+  border-top: 1px solid var(--rule);
+  display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; color: var(--ink-2);
+}
+.foot .end { margin-left: auto; }
+
+/* type */
+
+h1, h2 { font-weight: 400; line-height: 1.1; margin: 0; }
+h1 { font-size: clamp(2.4rem, 8vw, 3.6rem); letter-spacing: -.01em; }
+h2 { font-size: 1.6rem; margin-bottom: .75rem; }
+
+.lede { font-size: 1.45rem; line-height: 1.35; margin: 2rem 0 0; }
+
+section { margin-top: 3.5rem; }
+
+ul.plain { list-style: none; padding: 0; margin: 0; }
+ul.plain li { padding: .55rem 0; border-top: 1px solid var(--rule); }
+ul.plain li:last-child { border-bottom: 1px solid var(--rule); }
+
+/* the poster: the hand-drawn one goes here. until it exists, the typed title shows */
+
+.poster {
+  margin: 2rem 0 0;
+  background: var(--cover);
+  padding: clamp(1rem, 4vw, 2rem);
+}
+.poster img { width: 100%; mix-blend-mode: multiply; }
+.poster .typed { display: none; padding: 3rem 1rem; text-align: center; }
+.poster.empty img { display: none; }
+.poster.empty .typed { display: block; }
+.poster .typed h1 { font-style: italic; }
+
+/* the join block, styled like the stamp on the back of each issue */
+
+.join {
+  margin-top: 2.5rem;
+  border: 2px solid var(--ink);
+  padding: 1.5rem;
+  text-align: center;
+}
+.join .price { font-size: 2rem; line-height: 1; }
+.join .terms { margin: .75rem 0 1.25rem; color: var(--ink-2); }
+.join .deadline { margin: 0 0 1.25rem; }
+
+.button {
+  display: inline-block;
+  font-family: var(--mono); font-size: .95rem; letter-spacing: .06em;
+  text-decoration: none;
+  background: var(--ink); color: var(--paper);
+  padding: .9rem 1.8rem;
+  border: 2px solid var(--ink);
+}
+.button:hover { background: var(--paper); color: var(--ink); }
+
+.soon { display: none; }
+.join.closed .button { display: none; }
+.join.closed .soon { display: block; }
+
+/* homepage */
+
+.club {
+  display: block; text-decoration: none;
+  margin-top: 2.5rem;
+}
+.club .poster { margin: 0; }
+.club .row { display: flex; justify-content: space-between; align-items: baseline; margin-top: .75rem; }
+.club .row .title { font-size: 1.6rem; }
+.club:hover .row .title { text-decoration: underline; text-underline-offset: 4px; }
+.club p { margin: .25rem 0 0; color: var(--ink-2); }
+
+.links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .button { transition: background .15s, color .15s; }
+}

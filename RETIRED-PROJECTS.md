@@ -1,5 +1,14 @@
 # Retired projects — do not restore
 
+## 2026-12-09: Filament frame retired, site is rudimakes + Tiny Matters
+
+- Homepage rewritten around Tiny Matters zine club (`/tinymatters/`).
+- Glowworm retired (no subscribers). Its Stripe link should be deactivated.
+- Twenty paper cuts taken off the homepage. `twenty.json` and `images/twenty/` kept as data only.
+  Deactivate any unsold pieces' Stripe links.
+- TBX, Hyperworld, studio and Resonance pages replaced with redirects. `glowworm.json`,
+  `resonance.json` kept as data only.
+
 ## 2026-09-29: build log and shop removed entirely
 
 The site was revamped around two things: the repair business and TBX.

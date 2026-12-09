@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tiny matters zine club</title>
+<meta name="description" content="A handmade zine, once a month, in the post. 16 pages of paint, pastels, ink and experiments from Tiny Matters HQ. $15 a month, free shipping in the US.">
+<meta property="og:title" content="tiny matters zine club">
+<meta property="og:description" content="A handmade zine, once a month, in the post. $15 a month, free shipping in the US.">
+<meta property="og:image" content="https://rudimakes.com/images/tinymatters/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://rudimakes.com/tinymatters/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://rudimakes.com/tinymatters/">
+<meta name="theme-color" content="#f3ede1">
+<link rel="icon" type="image/svg+xml" href="../images/tinymatters/mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="name" href="../">rudimakes</a>
+  <nav class="mono"><a href="#join">join</a></nav>
+</header>
+
+<main class="wrap">
+
+  <!-- THE POSTER. scan the hand-drawn one and save it as images/tinymatters/poster.jpg
+       (black ink on white works best; the cover colour shows through). until that file
+       exists, the typed title below shows instead. -->
+  <figure class="poster" id="poster">
+    <img src="../images/tinymatters/poster.jpg" alt="tiny matters zine club, drawn by hand" width="1200" height="1500"
+         onerror="this.parentNode.classList.add('empty')">
+    <div class="typed"><h1>tiny matters<br>zine club</h1></div>
+  </figure>
+
+  <p class="lede">A handmade zine, once a month, in the post.</p>
+  <p>Sixteen pages from Tiny Matters HQ. What I made from scratch that month, how I made it,
+  and what went wrong. Printed, folded and stapled by hand.</p>
+
+  <section aria-label="Join">
+    <div class="join" id="join">
+      <p class="price">$15 a month</p>
+      <p class="terms mono">free shipping in the us &middot; founding members keep this price</p>
+      <p class="deadline" id="deadline">Join by January 23 for the February issue.</p>
+      <!-- STRIPE: paste the payment link over STRIPE_LINK_HERE. until you do, the button
+           hides and "sign-ups open soon" shows instead. -->
+      <a class="button" id="join-link" href="STRIPE_LINK_HERE">join the club</a>
+      <p class="soon">Sign-ups open soon. Write to <a href="mailto:info@rudimakes.com">info@rudimakes.com</a> to hear first.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>what's inside</h2>
+    <ul class="plain">
+      <li>The month's experiments: paints, pastels, inks, whatever is on the bench.</li>
+      <li>The recipes, the failures included.</li>
+      <li>Sketches, collage and paste-ups.</li>
+      <li>News from the staff at HQ.</li>
+      <li>A playlist for the month. Scan the code on the page.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>the object</h2>
+    <ul class="plain">
+      <li>16 pages, 7 &times; 8.5 inches.</li>
+      <li>A textured card cover, a new muted colour each issue.</li>
+      <li>A line drawing on the front, drawn that month.</li>
+      <li>Stamped by hand on the back.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>how it works</h2>
+    <ul class="plain">
+      <li>Sign-ups close on the 23rd. The issue ships the last week of the month and lands near the start of the next.</li>
+      <li>Billed once a month. Cancel any time by writing to <a href="mailto:info@rudimakes.com">info@rudimakes.com</a>.</li>
+      <li>US addresses only, for now.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>watch it get made</h2>
+    <p>Every experiment goes on video first. Daily sketches, shorts from the bench, a longer one every Wednesday.</p>
+    <p class="links mono">
+      <a href="https://www.youtube.com/channel/UCmi3JMWFCpvOPwnY3tKF5Yg">youtube</a>
+      <a href="https://instagram.com/rudimakes">instagram</a>
+    </p>
+  </section>
+
+</main>
+
+<footer class="foot mono">
+  <a href="../">rudimakes</a>
+  <a href="mailto:info@rudimakes.com">info@rudimakes.com</a>
+  <span class="end">made by hand</span>
+</footer>
+
+<script>
+(function () {
+  // the button: hide it until a real stripe link is pasted in
+  var link = document.getElementById("join-link");
+  if (link.getAttribute("href").indexOf("STRIPE") !== -1) {
+    document.getElementById("join").classList.add("closed");
+  }
+
+  // the deadline: sign up by the 23rd for next month's issue. first issue is february 2027.
+  var months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  var now = new Date();
+  var issue = new Date(now.getFullYear(), now.getMonth() + (now.getDate() > 23 ? 2 : 1), 1);
+  var first = new Date(2027, 1, 1);
+  if (issue < first) issue = first;
+  var close = new Date(issue.getFullYear(), issue.getMonth() - 1, 23);
+  document.getElementById("deadline").textContent =
+    "Join by " + months[close.getMonth()] + " 23 for the " + months[issue.getMonth()] + " issue.";
+})();
+</script>
+</body>
+</html>

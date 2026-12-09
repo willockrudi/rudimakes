@@ -3367,7 +3367,7 @@ def rebuild_all(projects=None):
     rebuild_repairs_page()
     rebuild_service_pages()
     # The homepage is no longer generated: since the 2026-10 Filament redesign,
-    # index.html, tbx/, hyperworld/ and studio/ are written by hand.
+    # index.html and tinymatters/ are written by hand.
     # template.html was removed from the site (2026-10-04); it is in git history
     # if repair needs it, and rebuild_index_from_projects() stays for that
     # move to its own site. The repair pages stay live but unlinked until then.
@@ -4024,12 +4024,11 @@ def update_sitemap(shop: dict | None = None):
     repair_dates = [clean_date(r.get("date")) for r in repairs]
     newest_repair = max(repair_dates) if repair_dates else today
 
-    # Filament's own pages first; the repair pages below stay listed so search
+    # The rudimakes pages first; the repair pages below stay listed so search
     # traffic keeps reaching them until repair moves to its own site.
     entries = [
         (SITE_URL + "/", today, "weekly", "1.0"),
-        (SITE_URL + "/hyperworld/", today, "monthly", "0.8"),
-        (SITE_URL + "/studio/", today, "monthly", "0.7"),
+        (SITE_URL + "/tinymatters/", today, "weekly", "0.9"),
         (SITE_URL + "/repairs.html", newest_repair, "weekly", "0.6"),
     ]
 
@@ -4041,7 +4040,6 @@ def update_sitemap(shop: dict | None = None):
                 clean_date(r.get("date")), "monthly", "0.8",
             ))
 
-    entries.insert(1, (SITE_URL + "/tbx/", today, "monthly", "0.9"))
 
     for svc in load_services():
         slug = (svc.get("slug") or "").strip()
@@ -4052,7 +4050,6 @@ def update_sitemap(shop: dict | None = None):
     if load_services():
         entries.insert(2, (SITE_URL + "/services.html", today, "monthly", "0.9"))
 
-    entries.append((SITE_URL + "/shopcat/", today, "monthly", "0.3"))
 
     NL = chr(10)
     blocks = []
