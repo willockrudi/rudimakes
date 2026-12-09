@@ -12,8 +12,8 @@ zine club. A white page with the hand-painted lettering and covers sitting strai
 **Each month:**
 - The cover: save it as `images/tinymatters/issue-NNN-cover.jpg` and point both pages at it, with a new caption.
   `images/tinymatters/lettering.png` is the painted wordmark, cut out on a transparent background.
-- The Stripe link: in `tinymatters/index.html`, replace `STRIPE_LINK_HERE`. Until then the button hides
-  and "sign-ups open soon" shows.
+- The Stripe link is in `tinymatters/index.html` (the join button). Put `STRIPE_LINK_HERE` back in its
+  href to close sign-ups: the button hides and "sign-ups open soon" shows.
 - The deadline line ("Join by January 23 for the February issue") works itself out from the date.
 
 **Redirected (stubs):** `/glowworm/` → `/tinymatters/`; `/tbx/`, `/hyperworld/`, `/hyperworld/thanks/`,
